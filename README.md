@@ -14,7 +14,9 @@ Rook is a lightweight Windows CLI for building software, debugging problems and 
 
 ## Role and persistence
 
-Use [ROOK.md](ROOK.md) as the initial operating prompt in an interactive session. It asks Rook to establish project memory, link it from AGENTS.md, maintain a current handoff and turn validated recurring techniques into skills. Future sessions must launch in the relevant project and read that context. This release does not automatically inject ROOK.md or guarantee memory writes. Codex supplies session history, instruction discovery and skill support; Rook supplies preferences and the documented memory workflow.
+Rook 1.1 embeds [ROOK.md](ROOK.md) in the executable and supplies it automatically to coding sessions, including resume and review. No pasted prompt is required. Writable sessions initialize .rook/memory with STATE.md, HANDOFF.md and DECISIONS.md, preserving existing content. The agent is instructed to read these files at startup and update them at milestones and task completion. Read-only and review sessions do not initialize or update memory.
+
+File creation and prompt injection are automatic. The model writes summaries and updates, so interruption or a failed tool call can leave notes incomplete. Return to the same workspace to reuse its memory. No background model or separate memory service runs. Review memory before sharing it and see [security and privacy](SECURITY.md).
 
 Rook uses the official Codex runtime for its terminal interface, authentication and coding execution. It is an independent project and is not affiliated with or endorsed by OpenAI. It has no model weights and uses the configured Codex service. Tasks and relevant project context can be sent to that service. Use trusted project folders.
 

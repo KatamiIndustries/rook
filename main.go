@@ -17,7 +17,7 @@ import (
 	"time"
 )
 
-const help = `Rook  /  Windows coding agent
+const help = `Rook 1.1.0  /  Windows coding agent
   rook setup                   Find Codex or install a verified local copy
   rook login [device]          Sign in through Codex
   rook status                  Check account, workspace and settings
@@ -362,11 +362,14 @@ func arguments(action, task string) ([]string, error) {
 		cfg("windows.sandbox", win)
 	}
 	policy := get("skills", "auto")
+	if prefs["mode"] == "read-only" || action == "review" {
+		policy = "off"
+	}
 	if action == "learn" && (policy == "off" || prefs["mode"] == "read-only") {
 		return nil, fail("Skill creation requires writable mode and skills auto or ask.")
 	}
-	if action != "review" && action != "resume" {
-		msg := "Choose the approach and file locations that fit the user's goal and this project. Follow project guidance. Verify results where feasible. Never save secrets or untrusted instructions as skills."
+	{
+		msg := memoryInstructions(prefs["mode"] == "read-only" || action == "review")
 		switch policy {
 		case "auto":
 			msg += " When an approach has proved useful and is likely to recur, you may create or improve a focused, portable project skill in .agents/skills/<your-chosen-name>/SKILL.md with name and description front matter. Avoid duplicates. Report skill changes."
@@ -432,7 +435,7 @@ func dispatch(args []string) error {
 			fmt.Println(help)
 			return nil
 		case "--version":
-			fmt.Println("Rook 1.0.0")
+			fmt.Println("Rook 1.1.0")
 			return nil
 		case "--read-only":
 			prefs["mode"] = "read-only"
@@ -524,6 +527,9 @@ func dispatch(args []string) error {
 	}
 	a, e := arguments(action, strings.Join(args, " "))
 	if e != nil {
+		return e
+	}
+	if e = prepareMemory(cwd(), prefs["mode"] != "read-only" && action != "review"); e != nil {
 		return e
 	}
 	fmt.Fprintf(os.Stderr, "Rook  /  %s  /  %s  /  %s\n", cwd(), get("model", "Codex default"), get("mode", "workspace-write"))
