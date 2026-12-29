@@ -1,5 +1,13 @@
 # Rook · Windows x64
 
+Rook adds model preferences and a workflow for persistent project knowledge and reusable skills around the official Codex CLI. It is an independent project and is not affiliated with or endorsed by OpenAI.
+
+## Role and persistence
+
+Use [ROOK.md](ROOK.md) as the initial operating prompt in an interactive session. It asks Rook to establish project memory, link it from AGENTS.md, maintain a current handoff and turn validated recurring techniques into skills. Future sessions must launch in the relevant project and read that context. This release does not automatically inject ROOK.md or guarantee memory writes. Codex supplies session history, instruction discovery and skill support; Rook supplies preferences and the documented memory workflow.
+
+The terminal interface and coding execution are provided by Codex. Rook does not contain a separate model. The downloadable Windows executable is unsigned.
+
 Rook is a small, independent terminal front end for the official OpenAI Codex CLI. It does not need Python, Node, CUDA or LUMI. It has no model weights and uses the configured Codex service. Tasks and relevant project context can be sent to that service. Use trusted project folders.
 
 ## First session
