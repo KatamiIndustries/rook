@@ -1,14 +1,22 @@
-# Rook · Windows x64
+# Rook
 
-Rook adds model preferences and a workflow for persistent project knowledge and reusable skills around the official Codex CLI. It is an independent project and is not affiliated with or endorsed by OpenAI.
+Your coding assistant, with a place to keep what it learns.
+
+Rook is a lightweight Windows CLI for building software, debugging problems and carrying project knowledge between sessions. Give it a goal, choose a model and let it work with your project.
+
+- Pick a model and save your preferred settings.
+- Investigate code, implement changes and review your work from the terminal.
+- Preserve discoveries, decisions and next steps in project memory.
+- Turn useful techniques into reusable skills.
+- Resume previous sessions and continue from a documented handoff.
+
+[Download Rook for Windows](https://github.com/KatamiIndustries/rook/releases/latest) · [Operating prompt](ROOK.md)
 
 ## Role and persistence
 
 Use [ROOK.md](ROOK.md) as the initial operating prompt in an interactive session. It asks Rook to establish project memory, link it from AGENTS.md, maintain a current handoff and turn validated recurring techniques into skills. Future sessions must launch in the relevant project and read that context. This release does not automatically inject ROOK.md or guarantee memory writes. Codex supplies session history, instruction discovery and skill support; Rook supplies preferences and the documented memory workflow.
 
-The terminal interface and coding execution are provided by Codex. Rook does not contain a separate model. The downloadable Windows executable is unsigned.
-
-Rook is a small, independent terminal front end for the official OpenAI Codex CLI. It does not need Python, Node, CUDA or LUMI. It has no model weights and uses the configured Codex service. Tasks and relevant project context can be sent to that service. Use trusted project folders.
+Rook uses the official Codex runtime for its terminal interface, authentication and coding execution. It is an independent project and is not affiliated with or endorsed by OpenAI. It has no model weights and uses the configured Codex service. Tasks and relevant project context can be sent to that service. Use trusted project folders.
 
 ## First session
 

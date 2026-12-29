@@ -1,6 +1,6 @@
 # Rook 1.0.0
 
-Initial Windows x64 release of a lightweight Codex CLI front end.
+Meet Rook, a lightweight Windows coding assistant with model selection, reusable skills and a workflow for carrying project knowledge between sessions.
 
 - Account sign-in through the official Codex runtime.
 - Model selection and saved configuration.
