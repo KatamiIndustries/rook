@@ -1,0 +1,5 @@
+*.exe~
+.rook/
+runtime/
+dist/
+.DS_Store
